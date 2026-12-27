@@ -14,7 +14,7 @@
 
 ## The team
 
-The team has a research agent and several calculation agents. The PI gives orders to the research agent, which is the default role of any session opened in this project (in the Claude desktop app or a plain `claude`). It splits them into tasks, hands each to a calculation agent as a subagent, brings every job to the PI for approval, and reviews each result before calling it done. The research agent never runs calculations, so its review stays independent of them. Calculation agents work only on their own tasks. Where the CLI works, the PI can also start any agent directly with `claude --agent NAME`.
+The team has a research agent, a structure agent and several calculation agents. The PI gives orders to the research agent, which is the default role of any session opened in this project (in the Claude desktop app or a plain `claude`). It splits them into tasks, hands each to a calculation agent as a subagent, brings every job to the PI for approval, and reviews each result before calling it done. The research agent never runs calculations, so its review stays independent of them. Calculation agents work only on their own tasks. Where the CLI works, the PI can also start any agent directly with `claude --agent NAME`.
 
 | Agent | Runs as | Field |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ The team has a research agent and several calculation agents. The PI gives order
 | DFT agent | subagent `dft-agent` | VASP and CP2K: relaxations, electronic structure, reference data |
 | MD agent | subagent `md-agent` | LAMMPS (GPUMD prepared only): equilibration, production runs, properties |
 | ML agent | subagent `ml-agent` | MACE, CHGNet, SevenNet, NEP: choosing, checking and fitting potentials |
+| Structure agent | subagent `structure-agent` | Builds the cells the others compute on when a database record is not enough: orderings of disordered sites, supercells, defects, surfaces, interfaces, amorphous starts, candidate pools; never computes energies |
 
 The briefs live in `.agents/agents/`; Claude Code finds them through the `.claude/agents` link. Every agent shares the same tools, house rules and ledger. Each brief names the model its agent runs on, in the `model:` line at its top; the agents here use Opus, since they make and check the scientific choices. A subagent always runs on its brief's model. A session opened in this project uses the model chosen for the session instead (in the Claude desktop app's model menu, or `claude --model opus`), so pick Opus there for the research agent.
 

@@ -21,10 +21,11 @@ Bring a claim to prove, a result to explain or an open problem. A team of AI age
 | **PI** | You | Brings the problem, works on it with the team and judges the result |
 | **Research agent** | The lead, and the only one who talks to you | Judges the next move, calls in the others and reviews every result. Never runs a calculation |
 | **DFT, MD and ML agents** | One per field | Choose the method, run the jobs and check them, with a reason and a source for every choice |
+| **Structure agent** | Builds the cells | Orderings of disordered sites, supercells, defects, surfaces, interfaces and candidate pools, each with how it was made. Never computes energies |
 | **Literature agent** (on trial) | For studies | Finds and reads papers, with the exact place in the source for each claim |
 | **Theory agent** (on trial) | For studies | Explains and estimates: what could cause this, how large it should be, and which test tells the causes apart |
 | **Experiment agent** (on trial) | For studies | Reads published experiments, and says which computed quantity can fairly be compared with a measurement |
-| **Data agent** (on trial) | For studies | Builds test sets and candidate pools from the databases, with a source for every row |
+| **Data agent** (on trial) | For studies | Builds test sets and collections from the databases, with a source for every row |
 | **Verification agent** (on trial) | For studies | Checks the findings once, independently, from the raw outputs |
 | **Tools** | The `alab` command | Fetches, prepares, submits and records. Decides nothing scientific |
 | **Builder** | An AI session working on ÄLab itself | Reads what went wrong and proposes the fix as a pull request |

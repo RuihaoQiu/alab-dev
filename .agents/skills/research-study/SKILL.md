@@ -54,7 +54,8 @@ Tell the PI what the work might cost, in core-hours and time, with its basis, an
 | `literature-agent` | One question, the materials, and how many papers | A review, each claim with its place in the source |
 | `theory-agent` | A question or an observation to explain | Mechanisms, limits and estimates, each with what would rule it out |
 | `experiment-agent` | A measured result, a claim, or a computed number to compare | What published experiments show, what a measurement really says, and which computed quantity can be compared with it |
-| `data-agent` | What the collection is for, its size and limits, the selection rule, and who gets a material that both the test set and the pool want | A test set or candidate pool, with a source for every row |
+| `data-agent` | What the collection is for, its size and limits, the selection rule, and who gets a material that both the test set and the pool want | A test set or a collection of database records, with a source for every row |
+| `structure-agent` | A task: the system, what the cells are for, and which agent computes on them | Orderings of disordered sites, supercells, defects, surfaces or a candidate pool from prototypes, each with how it was made |
 | `dft-agent`, `md-agent`, `ml-agent` | A task, as for any order; or a question, for advice only | Calculations with a report; or which method can resolve the effect, the smallest difference it can tell, and the cost with its basis and what it includes |
 | `verification-agent` | Only the study ID, the cost limit and where to stop | An independent check of the findings |
 
