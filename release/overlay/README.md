@@ -19,7 +19,7 @@
 | Role | Who | Decides |
 | --- | --- | --- |
 | **PI** | You | The question, the compute allowance, and whether a result is good enough |
-| **Agents** | AI agents: a research agent, and DFT, MD and ML agents | Every scientific choice, each with a reason and a source |
+| **Agents** | AI agents: a research agent, a structure agent, and DFT, MD and ML agents | Every scientific choice, each with a reason and a source |
 | **Tools** | The `alab` command | Nothing scientific. It fetches, prepares, submits and records |
 
 You talk to the research agent. It splits your order into tasks and hands each one to a calculation agent. It also reviews every result against the outputs before telling you it is done. See [concepts](docs/CONCEPTS.md) for how a task goes.
@@ -75,7 +75,7 @@ Each task has a folder under `.alab/tasks/`:
 - **Engines:** VASP, CP2K and LAMMPS on an LSF or Slurm cluster, and MACE on CPU ([cluster guide](docs/clusters/GUIDE.md)).
 - **Sources:** Materials Project, AFLOW, COD, ICSD, NOMAD, OpenKIM and others; `uv run alab catalog` lists them.
 - **Models:** MACE, CHGNet, SevenNet and NEP ([remote runtimes](docs/REMOTE-RUNTIMES.md)).
-- **Skills:** 13 guides the agents read before they work, in [`.agents/skills/`](.agents/skills/). Some end with rules learned from earlier tasks ([playbook](docs/PLAYBOOK.md)).
+- **Skills:** 14 guides the agents read before they work, in [`.agents/skills/`](.agents/skills/). Some end with rules learned from earlier tasks ([playbook](docs/PLAYBOOK.md)).
 
 ## Limits
 

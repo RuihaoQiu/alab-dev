@@ -32,7 +32,7 @@ def frontmatter(brief: Path) -> dict[str, str | list[str]]:
 
 
 def test_the_team_has_its_research_and_calculation_agents() -> None:
-    assert {"dft-agent", "research-agent", "md-agent", "ml-agent"} <= {
+    assert {"dft-agent", "research-agent", "md-agent", "ml-agent", "structure-agent"} <= {
         brief.stem for brief in BRIEFS
     }
 
