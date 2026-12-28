@@ -78,6 +78,14 @@ def test_the_current_tree_releases_without_forbidden_patterns_or_broken_links(tm
     assert problems + release.broken_links(tree) == []
 
 
+def test_user_version_ships_only_the_four_core_codex_specialists(tmp_path) -> None:
+    tree = exported(ROOT, tmp_path)
+    roles = {p.stem for p in (tree / ".codex/agents").glob("*.toml")}
+    assert roles == {"structure-agent", "dft-agent", "md-agent", "ml-agent"}
+    briefs = {p.stem for p in (tree / ".agents/agents").glob("*.md")}
+    assert briefs == roles | {"research-agent"}
+
+
 def test_the_export_leaves_out_dev_only_paths(dev_repo, tmp_path) -> None:
     tree = exported(dev_repo, tmp_path)
     assert sorted(p.relative_to(tree).as_posix() for p in tree.rglob("*")) == [

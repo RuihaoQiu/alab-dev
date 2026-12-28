@@ -1,6 +1,6 @@
 # Developing the lab
 
-This file is for the development repository only. `CLAUDE.md` loads it next to `AGENTS.md`. The release script leaves it out of the user version, along with the other paths in `release/dev-only.txt`. Where it adds to a house rule, follow both; where it says it replaces one, follow this file.
+This file is for the development repository only. Codex follows the development guide link in the README as directed by `AGENTS.md`. Claude Code also imports it through `CLAUDE.md`. The release script leaves it out of the user version, along with the other paths in `release/dev-only.txt`. Where it adds to a house rule, follow both; where it says it replaces one, follow this file.
 
 ## Improving the lab
 
@@ -16,7 +16,7 @@ The PI can also walk in with a research problem instead of an order. The researc
 
 - The PI is a co-researcher, and only the research agent speaks to them.
 - They come for computational evidence. There are no lab experiments here, and the team does not ask the PI for any; what is already measured or published is evidence.
-- The `literature-agent`, `theory-agent`, `experiment-agent` and `data-agent` work only on research like this, as subagents of the research agent. The literature agent runs on Sonnet to keep its long reading cheap; the PI decided on 2026-12-26 that the others stay on Opus. Calculations go to `dft-agent`, `md-agent` and `ml-agent` as usual; for advice only, they open no task and write no files, and answer the research agent in a short text.
+- The `literature-agent`, `theory-agent`, `experiment-agent` and `data-agent` work only on research like this, as subagents of the research agent. In Claude Code the literature agent runs on Sonnet to keep its long reading cheap; the PI decided on 2026-12-26 that the others stay on Opus. Codex uses the session’s subagent settings. Give the verification agent a fresh context without the lead’s conversation. If the client cannot isolate it, leave verification pending. Calculations go to `dft-agent`, `md-agent` and `ml-agent` as usual; for advice only, they open no task and write no files, and answer the research agent in a short text.
 - The `verification-agent` checks a study's findings once, at the end, as a fresh subagent. It is the only agent that may recompute or run a check on the research agent's claims, and it never works on an ordinary order.
 - A study lives in `.alab/studies/ID/` (`alab study new`, `freeze` and `show`), and its calculations are ordinary tasks opened with `alab task new TASK --study ID`.
 - Several studies can run at once: one session each, and that session is the study's research agent. `alab study` keeps their records apart.
@@ -29,7 +29,7 @@ The PI can also walk in with a research problem instead of an order. The researc
 - **The PI's word holds.** A limit or a stop from them always counts, and nothing runs if they asked only to think or plan.
 - Ordinary orders keep the allowance rules in `AGENTS.md`.
 
-This is on trial until one real study has finished, so the skill and the five briefs are in `release/dev-only.txt`. To release them, take them off that list, move the rules above into `AGENTS.md` and `.agents/agents/research-agent.md`, and add `alab study` to `docs/COMMANDS.md`.
+This is on trial until one real study has finished, so the skill, the five briefs and their Codex files are in `release/dev-only.txt`. To release them, take them off that list, move the rules above into `AGENTS.md` and `.agents/agents/research-agent.md`, and add `alab study` to `docs/COMMANDS.md`.
 
 ## Two repositories
 

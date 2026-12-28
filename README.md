@@ -70,14 +70,16 @@ The score has limits: it is not comparable with AutoDFT's own, the reviewer is t
 
 ## Get started
 
-You need [uv](https://docs.astral.sh/uv/) and [Claude Code](https://claude.com/claude-code), or another agent that reads `AGENTS.md`.
+Install [uv](https://docs.astral.sh/uv/) and either [Codex](https://developers.openai.com/codex/) or [Claude Code](https://claude.com/claude-code).
 
 ```sh
 git clone https://github.com/RuihaoQiu/alab-dev.git
 cd alab-dev
 uv sync --locked --all-extras
-claude   # or open the folder in the Claude desktop app
+codex   # or run claude
 ```
+
+You can also open the repository folder in the desktop app. The main session leads the research team. See [agent setup](docs/CONFIGURATION.md#agent-setup) for a quick local check.
 
 Then say **"set up the lab"**. The research agent takes you as far as you want:
 
@@ -94,7 +96,7 @@ You type every key and password yourself. Running jobs also needs licences for t
 - **Engines:** VASP, CP2K and LAMMPS on an LSF or Slurm cluster, and MACE on CPU ([cluster notes](docs/clusters/GUIDE.md)).
 - **Sources:** Materials Project, AFLOW, COD, ICSD, NOMAD, OpenKIM and others; `alab catalog` lists them.
 - **Models:** MACE, CHGNet, SevenNet and NEP ([remote runtimes](docs/REMOTE-RUNTIMES.md)).
-- **Skills:** 14 guides the agents read before they work, in [`.agents/skills/`](.agents/skills/).
+- **Skills:** 15 guides the agents read before they work, in [`.agents/skills/`](.agents/skills/).
 
 ## Status
 
@@ -108,7 +110,7 @@ You type every key and password yourself. Running jobs also needs licences for t
 - [Concepts](docs/CONCEPTS.md): the roles, the team and how a task goes.
 - [Commands](docs/COMMANDS.md): every `alab` command.
 - [AGENTS.md](AGENTS.md): the house rules every agent follows.
-- [Developing](docs/DEVELOPING.md): how the lab is fixed, and how the user version is released.
+- [Development guide](docs/DEVELOPING.md): how the lab is fixed, and how the user version is released.
 - [Testing](docs/TESTING.md): `uv run pytest` and `uv run ruff check .`.
 
 MIT licence; see [LICENSE](LICENSE) and the [third-party notices](docs/THIRD_PARTY_NOTICES.md).

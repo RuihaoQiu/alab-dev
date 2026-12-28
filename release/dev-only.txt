@@ -5,6 +5,11 @@ docs/DEVELOPING.md
 .agents/agents/literature-agent.md
 .agents/agents/theory-agent.md
 .agents/agents/verification-agent.md
+.codex/agents/data-agent.toml
+.codex/agents/experiment-agent.toml
+.codex/agents/literature-agent.toml
+.codex/agents/theory-agent.toml
+.codex/agents/verification-agent.toml
 .agents/skills/research-study/
 docs/IMPROVEMENTS.md
 docs/evals/

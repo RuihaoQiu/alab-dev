@@ -26,14 +26,16 @@ You talk to the research agent. It splits your order into tasks and hands each o
 
 ## Get started
 
-You need [uv](https://docs.astral.sh/uv/) and [Claude Code](https://claude.com/claude-code).
+Install [uv](https://docs.astral.sh/uv/) and either [Codex](https://developers.openai.com/codex/) or [Claude Code](https://claude.com/claude-code).
 
 ```sh
 git clone https://github.com/RuihaoQiu/alab.git
 cd alab
 uv sync --locked --all-extras
-claude   # or open the folder in the Claude desktop app
+codex   # or run claude
 ```
+
+You can also open the repository folder in the desktop app. The main session leads the research team. See [agent setup](docs/CONFIGURATION.md#agent-setup) for a quick local check.
 
 Then say **"set up the lab"**. The research agent takes you as far as you want:
 
@@ -79,9 +81,9 @@ Each task has a folder under `.alab/tasks/`:
 
 ## Limits
 
-- The agents run in Claude Code. Other agents that read `AGENTS.md` may work, but are untested.
+- Codex and Claude Code share the same briefs. The recorded cluster runs used Claude Code. End-to-end scientific performance in Codex remains unverified.
 - Jobs have run on one LSF cluster. Slurm submission is tested only against a stand-in scheduler.
-- The tools check formats, records facts and enforces your allowance. It does not check the science: that is the agents' job, and yours.
+- The tools validate job requests and record usage. Agents must check your allowance before submitting jobs and review the science after each run.
 - The agents can be wrong. Every choice in `decisions.md` has a source you can check, and each report says what was and was not checked.
 
 ## More

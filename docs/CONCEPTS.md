@@ -14,7 +14,7 @@
 
 ## The team
 
-The team has a research agent, a structure agent and several calculation agents. The PI gives orders to the research agent, which is the default role of any session opened in this project (in the Claude desktop app or a plain `claude`). It splits them into tasks, hands each to a calculation agent as a subagent, brings every job to the PI for approval, and reviews each result before calling it done. The research agent never runs calculations, so its review stays independent of them. Calculation agents work only on their own tasks. Where the CLI works, the PI can also start any agent directly with `claude --agent NAME`.
+The main Codex or Claude Code session acts as the research agent. It splits an order into tasks, passes the compute allowance to the specialists and checks each result against the outputs. Specialists own their tasks. The research agent stays independent by running no calculations itself.
 
 | Agent | Runs as | Field |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The team has a research agent, a structure agent and several calculation agents.
 | ML agent | subagent `ml-agent` | MACE, CHGNet, SevenNet, NEP: choosing, checking and fitting potentials |
 | Structure agent | subagent `structure-agent` | Builds the cells the others compute on when a database record is not enough: orderings of disordered sites, supercells, defects, surfaces, interfaces, amorphous starts, candidate pools; never computes energies |
 
-The briefs live in `.agents/agents/`; Claude Code finds them through the `.claude/agents` link. Every agent shares the same tools, house rules and ledger. Each brief names the model its agent runs on, in the `model:` line at its top; the agents here use Opus, since they make and check the scientific choices. A subagent always runs on its brief's model. A session opened in this project uses the model chosen for the session instead (in the Claude desktop app's model menu, or `claude --model opus`), so pick Opus there for the research agent.
+Both clients use the briefs in `.agents/agents/` and the skills in `.agents/skills/`. Codex discovers specialists through `.codex/agents/` and uses the session’s subagent settings. Claude Code uses the `.claude/agents` link and the model named in each brief. The PI can start a specialist directly in Claude Code with `claude --agent NAME`. See [agent setup](CONFIGURATION.md#agent-setup).
 
 ## How a task goes
 
@@ -58,10 +58,10 @@ The briefs live in `.agents/agents/`; Claude Code finds them through the `.claud
     2/  attempt.json  inputs/  outputs/    derived_from 1, with change and reason
 ```
 
-- **Attempt.** One set of inputs to run. Attempt 1 is created with the task. Every later attempt is a rerun: it names its parent, *what* changed and *why*. Without `--from`, the parent is the latest attempt. Each attempt is stamped when it is created with the ÄLab commit, whether the checkout had uncommitted changes, and a checksum of the house rules, agent briefs and skills (`AGENTS.md` and `.agents/`), so a result can be tied to a release. `alab task show` lists the stamp as `lab` (as `kitchen` for attempts before 2026-12-26).
+- **Attempt.** One set of inputs to run. Attempt 1 is created with the task. Every later attempt is a rerun: it names its parent, *what* changed and *why*. Without `--from`, the parent is the latest attempt. Each attempt is stamped when it is created with the ÄLab commit, whether the checkout had uncommitted changes, and a checksum of the house rules, agent briefs and skills (`AGENTS.md`, `.agents/` and `.codex/agents/`), so a result can be tied to a release. `alab task show` lists the stamp as `lab` (as `kitchen` for attempts before 2026-12-26).
 - **Ledger.** Each command run with `--task` appends one line: the time, action, attempt, safe arguments, input and output files with SHA-256 checksums, and any reported result. Files the agent writes itself, such as an INCAR, KPOINTS or a script in `code/`, enter the ledger through `alab attempt record`. Lines are never rewritten. Query-string values and parameters whose names look secret (key, token, secret, password, signature) are kept out of it.
 - **Facts versus judgement.** The ledger and attempt records hold facts. The agent's reasoning goes into `decisions.md` and each attempt's `reason`. Reading `alab task show` together with `decisions.md` shows what was run, from which sources, and why each change was made.
 
 ## House rules
 
-The tools enforce these regardless of the agent: bounded HTTPS retrieval (2 MiB, no redirects), credentials only sent to their own source, licensed files presence-checked only, provenance on everything saved, and model weights and scientific execution only on approved remote servers. Running a job will always need the PI's explicit approval. The tools cannot tell a command typed by the PI from one run by the agent, so that gate lives in the agent's permission settings, and the ledger records each approval.
+The tools enforce these regardless of the agent: bounded HTTPS retrieval (2 MiB, no redirects), credentials only sent to their own source, licensed files presence-checked only, provenance on everything saved, and model weights and scientific execution only on approved remote servers. For ordinary orders the agents check each job against the PI’s allowance or specific approval recorded in the plan. The CLI checks the job request and records submissions and usage. It does not enforce the allowance. Permission to run a shell command grants no compute allowance.
