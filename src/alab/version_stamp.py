@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-GUIDANCE = ("AGENTS.md", ".agents")
+GUIDANCE = ("AGENTS.md", ".agents", ".codex/agents")
 # Files the operating system or Python leaves behind; they are not guidance.
 IGNORED_NAMES = (".DS_Store", "__pycache__")
 GIT_TIMEOUT_SECONDS = 15

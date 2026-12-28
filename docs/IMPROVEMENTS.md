@@ -12,6 +12,9 @@ The to-do list and record of fixes for both halves of the system: the **kitchen*
 
 ### Kitchen
 
+- [ ] The historical MP bundle preserved the returned record but lacked the sanitized query and legacy ID. Recovering them required the original task ledger. (codex-si-vac-cells)
+- [ ] The local cluster note gives conflicting accounts of whether the MACE checkpoint has been loaded. The archived Si log confirms a past load. Current availability remains unchecked. (codex-si-mace-bulk)
+- [ ] `alab prepare --task` has one destination per engine per attempt. Two planned vacancy sizes needed two attempts, even though neither corrected a failed preparation. (codex-si-vac-vasp)
 - [ ] The ledger does not say whether a new attempt fixes an earlier one or was planned (a convergence study), so "finished in a single attempt" overstates rework. (`docs/evals/PLAN.md`)
 - [ ] `mk remote-read` runs one command with no pipes, so the skills' `awk` commands (thermo averages and drift, last force block) can't run on record; the chef collects the file or uses a raw `ssh`. A recorded pipeline would need its own safety design (`awk` can run `system()`). (vb0-co: the last TOTAL-FORCE block was read with `grep -A4` and parsed locally.)
 - [ ] CP2K and GPUMD outputs (including NEP training's `loss.out`) have no skill like `vasp-outcar`. Write one when a task first produces a real output, and test its commands against that output.

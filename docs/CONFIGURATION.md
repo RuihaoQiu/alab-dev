@@ -17,6 +17,21 @@ The `full` extra (ASE, pymatgen, spglib, pandas, PyArrow, h5py, Matplotlib, scik
 uv sync --locked --no-dev       # requests only; catalog, sources, model browsing
 ```
 
+## Agent setup
+
+Open the repository root in Codex or Claude Code. Start a fresh session after changing the rules or roles. The main session reads `AGENTS.md` and leads the team. Its brief is [research-agent.md](../.agents/agents/research-agent.md).
+
+For a local check, ask the lead the following.
+
+> Ask the structure-agent subagent to read its brief and name the two skills it uses. Stop there. Create no files or tasks, contact no services and run no calculations.
+
+Expect a separate specialist reply naming `structure-building` and `structure-check`. This checks delegation only. Confirm the client actually started a subagent before relying on the reply.
+
+- **Codex** uses [project subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) in `.codex/agents/`. Each file points to a shared Markdown brief. The project leaves model selection and permissions to the client. With only generic subagents available, the lead gives the specialist its brief explicitly.
+- **Claude Code** reads the same briefs and skills through `.claude/agents` and `.claude/skills`. Keep the links intact when checking out the repository.
+
+Client permissions control what commands can run. Agents must separately check the PI's compute allowance on each ordinary order. Starting a session or checking delegation authorizes no cluster jobs.
+
 ## Settings
 
 Every setting is read from the process environment first, then from `.env` in the repository root. `.env` is ignored by Git and is never exported to child processes. Values may be quoted and may carry a trailing `# comment`; there is no variable interpolation. Start from the template:

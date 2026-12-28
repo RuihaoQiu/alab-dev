@@ -53,6 +53,15 @@ def test_an_uncommitted_skill_edit_changes_the_guidance_digest(checkout: Path) -
     assert version_stamp.version_stamp(checkout)["guidance_sha256"] != before
 
 
+def test_a_codex_role_edit_changes_the_guidance_digest(checkout: Path) -> None:
+    role = checkout / ".codex" / "agents" / "dft-agent.toml"
+    role.parent.mkdir(parents=True)
+    role.write_text('name = "dft-agent"\n', encoding="utf-8")
+    before = version_stamp.version_stamp(checkout)["guidance_sha256"]
+    role.write_text('name = "other"\n', encoding="utf-8")
+    assert version_stamp.version_stamp(checkout)["guidance_sha256"] != before
+
+
 def test_a_change_outside_the_guidance_keeps_the_guidance_digest(checkout: Path) -> None:
     before = version_stamp.version_stamp(checkout)["guidance_sha256"]
     (checkout / "README.md").write_text("docs only\n", encoding="utf-8")

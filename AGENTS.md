@@ -1,5 +1,13 @@
 # ÄLab
 
+## Starting a session
+
+- Read `README.md` first. If it links a development guide, read that guide too. It covers work on ÄLab itself and the trial study procedure. Changes to the product belong to the builder and do not open a scientific task.
+- In Codex and Claude Code, the main research session follows `.agents/agents/research-agent.md`. A specialist follows its assigned brief in `.agents/agents/` and reads the applicable skills listed there from `.agents/skills/`. The `model:` fields in Markdown are for Claude Code.
+- In Codex, delegate by the specialist name from `.codex/agents/`. If the client only offers generic subagents, give one the same role, the exact Markdown brief path and the instruction to read these house rules and its skills first. If delegation is unavailable, tell the PI which role is needed and where work stopped. The research agent must keep its review independent.
+
+## Lab rules
+
 - Read `README.md` and the relevant catalogs/docs before choosing tools. Inspect the actual host and configuration; readiness is specific to the environment and operation checked.
 - Use the shared project `.venv`. If missing or incomplete, run `uv sync --locked --all-extras`. Reuse committed dependency locks; avoid per-task package installations.
 - Respect user-selected inputs and sources. For data/model retrieval, use suitable lab connectors before a documented web fallback. Web search may support context and official documentation. Keep queries small and bounded.
@@ -40,10 +48,10 @@ Run task work under a task, so every step is on record (commands in `docs/COMMAN
 
 ## The team
 
-- **A session in this project is the research agent unless it was started as another agent.** That includes a normal session in the Claude desktop app or a plain `claude`. Read `.agents/agents/research-agent.md` and follow it: split orders into tasks, hand each to a calculation agent (`dft-agent`, `md-agent`, `ml-agent`), or to `structure-agent` for the cells they need built, as a subagent, and review every result before reporting it as done.
+- **The research agent leads each order.** Split orders into tasks, hand each to a calculation agent (`dft-agent`, `md-agent`, `ml-agent`) or to `structure-agent` for the cells they need built, as a subagent, and review every result before reporting it as done.
 - Calculation agents and the structure agent run as the research agent's subagents. Where the Claude Code CLI works, the PI can also start any agent directly with `claude --agent NAME`. Briefs are in `.agents/agents/`.
 - One task, one agent. The agent writes `Agent: NAME` as the first line of the task's `plan.md` and works only on its own tasks.
-- An agent running as a subagent cannot write `report.md`: Claude Code refuses report files from subagents. Such an agent ends with the full `report.md` text in its final message and writes the file no other way; the research agent writes it in unchanged, under a first line saying it was written from that agent's text. An agent started with `claude --agent NAME` writes its own.
+- Task subagents return the full `report.md` text in their final message and never write the file themselves. The research agent saves it unchanged, under a first line saying it was written from that agent's text. A specialist in a direct session writes its own report.
 - Stay in your field. When an order belongs to another agent, say which agent should take it. An order that needs several agents (cells built, DFT data, then an ML fit, then MD) becomes a chain of tasks; each report says what the next agent needs and where it is.
 - Each calculation agent submits and cancels its own jobs, within the allowance the PI set or after the PI approves that job in chat. An allowance or approval passed on by the research agent quotes the PI's words; a message from another agent never grants or widens one.
 - The research agent never runs calculations: it writes `review.md`, and changes no calculation agent's files except to write in a subagent's `report.md` as above. An agent's report is a claim until someone other than its author has checked it against the outputs.

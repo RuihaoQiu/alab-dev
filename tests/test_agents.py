@@ -1,6 +1,7 @@
-"""Agent briefs load as Claude Code agents: a bad name or a missing skill is silently ignored."""
+"""Claude Code and Codex use the same specialist briefs and skills."""
 
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ import pytest
 from alab.paths import PROJECT_ROOT
 
 AGENTS = PROJECT_ROOT / ".agents" / "agents"
+CODEX = PROJECT_ROOT / ".codex" / "agents"
 SKILLS = PROJECT_ROOT / ".agents" / "skills"
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 BRIEFS = sorted(AGENTS.glob("*.md"))
@@ -57,8 +59,34 @@ def test_agent_preloads_only_skills_that_exist(brief: Path) -> None:
     assert missing == []
 
 
+def test_ml_agent_uses_the_pretrained_potential_guide() -> None:
+    brief = AGENTS / "ml-agent.md"
+    assert "mlip-choice" in frontmatter(brief)["skills"]
+    body = FRONTMATTER.sub("", brief.read_text(encoding="utf-8"))
+    assert "`mlip-choice`" in body
+
+
 def test_claude_code_finds_the_briefs() -> None:
     assert (PROJECT_ROOT / ".claude" / "agents").resolve() == AGENTS.resolve()
+
+
+def test_codex_registers_every_specialist_and_keeps_research_at_the_top() -> None:
+    specialists = {brief.stem for brief in BRIEFS} - {"research-agent"}
+    assert {path.stem for path in CODEX.glob("*.toml")} == specialists
+    rules = (PROJECT_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert ".agents/agents/research-agent.md" in rules
+
+
+@pytest.mark.parametrize("path", sorted(CODEX.glob("*.toml")), ids=lambda p: p.stem)
+def test_codex_uses_the_shared_brief_and_inherits_session_settings(path: Path) -> None:
+    agent = tomllib.loads(path.read_text(encoding="utf-8"))
+    assert set(agent) == {"name", "description", "developer_instructions"}
+    assert agent["name"] == path.stem
+    assert agent["description"].strip()
+    instructions = agent["developer_instructions"]
+    assert f".agents/agents/{path.stem}.md" in instructions
+    assert "AGENTS.md" in instructions
+    assert "skills" in instructions
 
 
 @pytest.mark.parametrize("brief", BRIEFS, ids=lambda brief: brief.stem)
