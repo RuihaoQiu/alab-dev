@@ -59,6 +59,13 @@ def test_agent_preloads_only_skills_that_exist(brief: Path) -> None:
     assert missing == []
 
 
+def test_ml_agent_uses_the_pretrained_potential_guide() -> None:
+    brief = AGENTS / "ml-agent.md"
+    assert "mlip-choice" in frontmatter(brief)["skills"]
+    body = FRONTMATTER.sub("", brief.read_text(encoding="utf-8"))
+    assert "`mlip-choice`" in body
+
+
 def test_claude_code_finds_the_briefs() -> None:
     assert (PROJECT_ROOT / ".claude" / "agents").resolve() == AGENTS.resolve()
 
