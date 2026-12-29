@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import numpy as np
 import pytest
+from ase import Atoms
+from ase.constraints import FixAtoms
 from ase.io import read
 
 from alab import compute, engines
@@ -92,7 +94,7 @@ def test_missing_marker_is_not_success(tmp_path: Path) -> None:
     assert not engines.inspect_output("vasp", path)["completion_marker_seen"]
 
 
-@pytest.mark.parametrize("engine", ["vasp", "cp2k", "lammps"])
+@pytest.mark.parametrize("engine", engines.COMPLETION_MARKERS)
 def test_marker_at_the_end_of_a_large_output_is_seen(engine: str, tmp_path: Path) -> None:
     path = tmp_path / "output"
     path.write_text("padding line\n" * LARGE_OUTPUT_LINES + engines.COMPLETION_MARKERS[engine])
@@ -132,3 +134,60 @@ def test_lammps_data_lists_each_type_mass(atoms, tmp_path: Path) -> None:
     # Pair styles other than eam/alloy take masses from the data file.
     engines.prepare("lammps", atoms, tmp_path / "lammps", source=ORIGIN)
     assert "Masses" in (tmp_path / "lammps" / "structure.data").read_text()
+
+
+def test_abinit_geometry_keeps_type_order_and_unwrapped_sites(tmp_path: Path, no_processes) -> None:
+    atoms = Atoms(
+        "SiOSi",
+        cell=[[4, 0, 0], [1, 3, 0], [0.5, -1, 5]],
+        scaled_positions=[[0, 0, 0], [0.25, 0.5, 0.25], [-0.1, 1.2, 0.75]],
+        pbc=True,
+    )
+    folder = tmp_path / "abinit"
+    engines.prepare("abinit", atoms, folder)
+    geometry = folder / "geometry.abi"
+    restored = read(geometry, format="abinit-in")
+    assert restored.get_chemical_symbols() == atoms.get_chemical_symbols()
+    np.testing.assert_allclose(restored.cell, atoms.cell)
+    np.testing.assert_allclose(restored.positions, atoms.positions, atol=1e-12)
+    tokens = geometry.read_text().split()
+    assert tokens[tokens.index("znucl") + 1 :][:2] == ["14", "8"]
+    assert tokens[tokens.index("typat") + 1 :][:3] == ["1", "2", "1"]
+    assert not {"ixc", "nsppol", "ecut", "ngkpt", "pseudos"}.intersection(tokens)
+    draft = (folder / "run.abi.template").read_text()
+    assert 'include "geometry.abi"' in draft and "<SELECT>" in draft
+    assert "Si O" in draft
+
+
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        (lambda a: a.set_pbc([1, 1, 0]), "periodic"),
+        (lambda a: a.set_cell([3, 3, 0]), "cell"),
+        (lambda a: a.set_cell([3, 3, -1]), "cell"),
+        (lambda a: a.set_positions([[0, np.nan, 0], [0, 0, 0]]), "finite"),
+        (lambda a: a.set_constraint(FixAtoms([0])), "constraints"),
+        (lambda a: a.set_initial_magnetic_moments([1, -1]), "moments"),
+        (lambda a: a.set_initial_charges([1, 0]), "charges"),
+    ],
+)
+def test_abinit_invalid_geometry_leaves_no_draft(atoms, change, reason, tmp_path: Path) -> None:
+    sample = atoms.copy()
+    change(sample)
+    folder = tmp_path / "abinit"
+    with pytest.raises(ValueError, match=reason):
+        engines.prepare("abinit", sample, folder)
+    assert not folder.exists()
+
+
+def test_abinit_requires_a_standalone_completion_line(tmp_path: Path) -> None:
+    output = tmp_path / "run.abo"
+    output.write_text("iterations are completed or convergence reached\n# Calculation completed.\n")
+    assert engines.inspect_output("abinit", output) == {"completion_marker_seen": False}
+
+
+def test_abinit_rejects_unresolved_cif_occupancies(atoms, tmp_path: Path) -> None:
+    sample = atoms.copy()
+    sample.info["occupancy"] = {"0": {"Si": 0.75, "Ge": 0.25}}
+    with pytest.raises(ValueError, match="occupanc"):
+        engines.prepare("abinit", sample, tmp_path / "abinit")

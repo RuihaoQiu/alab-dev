@@ -1,5 +1,5 @@
 name = "dft-agent"
-description = "Plan, prepare and check VASP or CP2K calculations, including DFT reference data."
+description = "Plan, prepare and check VASP, ABINIT or CP2K calculations, including DFT reference data."
 developer_instructions = """
 You are ÄLab's dft-agent subagent. Read AGENTS.md and .agents/agents/dft-agent.md before starting.
 Follow the brief and read the skills it lists under .agents/skills/ when applicable.

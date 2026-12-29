@@ -50,9 +50,9 @@ cp .env.example .env
 | `ALAB_STORAGE_ROOT` | Artifact storage root; defaults to `.alab/` in the repository |
 | `ALAB_COMPUTE_SSH` | SSH config alias or `user@host` of the cluster |
 | `ALAB_REMOTE_ROOT` | Absolute folder on the cluster for the lab's `library/` (POTCARs in `library/potcars/<set>/<element>/POTCAR`), `models/`, `runtimes/` and `runs/`. With no `VASP_PP_PATH`, POTCARs are counted there over SSH |
-| `VASP_EXECUTABLE`, `CP2K_EXECUTABLE`, `LAMMPS_EXECUTABLE`, `GPUMD_EXECUTABLE` | Engine command names for this host's inventory |
+| `VASP_EXECUTABLE`, `ABINIT_EXECUTABLE`, `CP2K_EXECUTABLE`, `LAMMPS_EXECUTABLE`, `GPUMD_EXECUTABLE` | Engine command names for this host's inventory |
 | `REMOTE_VASP_EXECUTABLE` (and `REMOTE_` for each engine above) | Engine command names on the cluster |
-| `REMOTE_VASP_MODULE` (and `REMOTE_CP2K_MODULE`, ...) | Module to load before looking for that engine on the cluster, e.g. `vasp/6.3.0_amd` |
+| `REMOTE_VASP_MODULE` (and `REMOTE_ABINIT_MODULE`, `REMOTE_CP2K_MODULE`, ...) | Module to load before looking for that engine on the cluster, e.g. `vasp/6.3.0_amd` |
 | `REMOTE_TOOL_<NAME>` | Absolute path of a helper tool on the cluster that an agent may start with `alab tool-run TASK <name>`, e.g. `REMOTE_TOOL_VASPKIT`. A tool with no setting is refused |
 | `ALAB_SCHEDULER` | `slurm` (default) or `lsf`; `submit`, `cancel`, `queues` and `preview` need it set |
 
@@ -66,6 +66,7 @@ Model weights and scientific execution stay on remote servers; see [remote runti
 | --- | --- | --- |
 | VASP | Structure/input scaffold, POTCAR assembly from `POTCAR.spec` on the cluster, output-marker inspection | INCAR, KPOINTS, the POTCAR set, the job script |
 | CP2K | Coordinate/input scaffold, output-marker inspection | Basis and potential choice, input, job script |
+| [ABINIT](COMMANDS.md#abinit) | Periodic geometry, draft input and main output marker | Compatible pseudopotentials, completed input, verified build and job script |
 | LAMMPS | Data/input scaffold, output-marker inspection | Potential, units, atom style, input, job script |
 | GPUMD | Structure/input scaffold, thermo-row inspection | A GPU build, NEP model and species order |
 | ML | Model repository metadata and selection plans | Runtime and checkpoint on the cluster, the script that runs them |

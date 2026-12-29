@@ -108,13 +108,14 @@ def test_ledger_is_append_only(root: Path) -> None:
     assert actions(root)[-1] == ("fixture-action", 1)
 
 
+@pytest.mark.parametrize("engine", ["vasp", "abinit"])
 def test_prepare_with_task_writes_into_the_attempt_and_logs_checksums(
-    root: Path, capsys: pytest.CaptureFixture
+    root: Path, capsys: pytest.CaptureFixture, engine: str
 ) -> None:
     structure = FIXTURES_DIR / "structure.extxyz"
-    result = run(capsys, "prepare", "vasp", str(structure), "--task", TASK)
+    result = run(capsys, "prepare", engine, str(structure), "--task", TASK)
     output = Path(result["template_directory"])
-    assert output == tasks.attempt_folder(root, TASK, 1) / "inputs" / "vasp"
+    assert output == tasks.attempt_folder(root, TASK, 1) / "inputs" / engine
     entry = tasks.ledger_entries(root, TASK)[-1]
     assert entry["inputs"][0]["sha256"] == hashlib.sha256(structure.read_bytes()).hexdigest()
     for record in entry["outputs"]:
@@ -266,11 +267,14 @@ def test_unsaved_source_cannot_be_recorded(root: Path, capsys: pytest.CaptureFix
     assert "--save" in run_expecting_usage_error(capsys, "source", "nist", "--task", TASK)
 
 
+@pytest.mark.parametrize("engine", ["vasp", "abinit"])
 def test_inspection_records_the_file_and_the_reported_facts(
-    root: Path, capsys: pytest.CaptureFixture
+    root: Path, capsys: pytest.CaptureFixture, engine: str
 ) -> None:
     run(capsys, "attempt", "new", TASK, "--change", "longer run", "--reason", "fixture")
-    result = run(capsys, "inspect-output", "vasp", str(FIXTURES_DIR / "vasp.out"), "--task", TASK)
+    result = run(
+        capsys, "inspect-output", engine, str(FIXTURES_DIR / f"{engine}.out"), "--task", TASK
+    )
     entry = tasks.ledger_entries(root, TASK)[-1]
     assert (entry["action"], entry["attempt"], entry["result"]) == ("inspect-output", 2, result)
 

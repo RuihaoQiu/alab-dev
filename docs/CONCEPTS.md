@@ -19,7 +19,7 @@ The main Codex or Claude Code session acts as the research agent. It splits an o
 | Agent | Runs as | Field |
 | --- | --- | --- |
 | Research agent | any session in this project | Takes orders, splits them into tasks for the other agents, passes on allowances, reviews results; never runs calculations |
-| DFT agent | subagent `dft-agent` | VASP and CP2K: relaxations, electronic structure, reference data |
+| DFT agent | subagent `dft-agent` | VASP, ABINIT and CP2K for relaxations, electronic structure and reference data |
 | MD agent | subagent `md-agent` | LAMMPS (GPUMD prepared only): equilibration, production runs, properties |
 | ML agent | subagent `ml-agent` | MACE, CHGNet, SevenNet, NEP: choosing, checking and fitting potentials |
 | Structure agent | subagent `structure-agent` | Builds the cells the others compute on when a database record is not enough: orderings of disordered sites, supercells, defects, surfaces, interfaces, amorphous starts, candidate pools; never computes energies |

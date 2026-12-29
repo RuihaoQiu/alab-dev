@@ -94,6 +94,7 @@ You type every key and password yourself. Running jobs also needs licences for t
 ## What is connected
 
 - **Engines:** VASP, CP2K and LAMMPS on an LSF or Slurm cluster, and MACE on CPU ([cluster notes](docs/clusters/GUIDE.md)).
+- **[ABINIT](docs/COMMANDS.md#abinit)** supports executable discovery, periodic input preparation and output inspection. A live run remains unverified.
 - **Sources:** Materials Project, AFLOW, COD, ICSD, NOMAD, OpenKIM and others; `alab catalog` lists them.
 - **Models:** MACE, CHGNet, SevenNet and NEP ([remote runtimes](docs/REMOTE-RUNTIMES.md)).
 - **Skills:** 15 guides the agents read before they work, in [`.agents/skills/`](.agents/skills/).

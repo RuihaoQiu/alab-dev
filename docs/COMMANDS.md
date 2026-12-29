@@ -89,6 +89,26 @@ uv run alab fetch-pinned                                      # pinned CP2K basi
 
 Scaffolds need scientific settings and compatible libraries before use. `inspect-output` reads the whole output, however large, and reports whether the engine's completion marker appears; a completion marker does not establish convergence or valid results. To read the facts in an output, the agent searches it with `grep` and `awk` using the engine's skill: `vasp-outcar` for a VASP OUTCAR, `lammps-log` for a LAMMPS log, `ase-log` for ASE optimizer and MD logs.
 
+### ABINIT
+
+For an existing task, use a periodic structure file or a saved bundle. For a Materials Project bundle, add `--record ID`.
+
+```sh
+uv run alab prepare abinit structure.extxyz --task TASK
+# After an authorized run and collection of the main output
+uv run alab inspect-output abinit .alab/tasks/TASK/attempts/1/outputs/abinit/run.abo --task TASK
+```
+
+The attempt's `inputs/abinit/` directory contains three files.
+
+- `geometry.abi` contains the cell and sites. Unit scale factors in angstroms make the rows of `rprim` the original lattice vectors. The fractional coordinates in `xred` keep the input site order. Types follow the first occurrence of each element. Check the file with ASE format `abinit-in`.
+- `run.abi.template` includes the geometry and lists the type order. Save your completed input as `run.abi` alongside it. Replace every `<SELECT>`, supply one compatible pseudopotential per type in [znucl order](https://docs.abinit.org/variables/files/#pseudos), and specify the functional, cutoff and units, k-points, occupations, spin, convergence criteria and calculation type. Record the input and potential sources in the task.
+- `provenance.json` records source information, geometry and file checksums.
+
+Use an ordered, fully periodic, right-handed cell. Resolve partial occupancies first. For constrained, charged or magnetic inputs, explicitly translate constraints, initial charges and moments into your protocol before supplying a geometry-only copy. The writer refuses these annotations to prevent silent loss.
+
+Check the remote build supports [ABINIT input includes](https://docs.abinit.org/guide/abinit/) and the chosen potentials before execution. Keep the input files together in the job's working directory. Inspection looks for the standalone [completion line](https://docs.abinit.org/tutorial/base1/) `Calculation completed.` in the main `.abo` file. Check the log, warnings, electronic convergence and any ionic or cell stopping criteria for every requested dataset separately.
+
 ## Watch a task
 
 ```sh
