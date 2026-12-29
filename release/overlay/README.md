@@ -75,6 +75,7 @@ Each task has a folder under `.alab/tasks/`:
 ## What is connected
 
 - **Engines:** VASP, CP2K and LAMMPS on an LSF or Slurm cluster, and MACE on CPU ([cluster guide](docs/clusters/GUIDE.md)).
+- **[ABINIT](docs/COMMANDS.md#abinit)** supports executable discovery, periodic input preparation and output inspection. A live run remains unverified.
 - **Sources:** Materials Project, AFLOW, COD, ICSD, NOMAD, OpenKIM and others; `uv run alab catalog` lists them.
 - **Models:** MACE, CHGNet, SevenNet and NEP ([remote runtimes](docs/REMOTE-RUNTIMES.md)).
 - **Skills:** 14 guides the agents read before they work, in [`.agents/skills/`](.agents/skills/). Some end with rules learned from earlier tasks ([playbook](docs/PLAYBOOK.md)).

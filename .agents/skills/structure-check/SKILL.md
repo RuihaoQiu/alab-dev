@@ -1,6 +1,6 @@
 ---
 name: structure-check
-description: Check a structure file before any engine (VASP, CP2K, LAMMPS, an ML potential) uses it - species and order, closest contacts, cell and volume, vacuum and image separation for slabs, molecules and defects, constraints, magnetic moments and symmetry. Use after fetching, building or converting a structure, and before writing inputs from it.
+description: Check a structure file before any engine (VASP, ABINIT, CP2K, LAMMPS, an ML potential) uses it - species and order, closest contacts, cell and volume, vacuum and image separation for slabs, molecules and defects, constraints, magnetic moments and symmetry. Use after fetching, building or converting a structure, and before writing inputs from it.
 ---
 
 # Checking a structure before using it
@@ -12,6 +12,8 @@ Most wasted runs start from a structure that was wrong before the engine saw it:
 ```sh
 python scripts/check_structure.py STRUCTURE_FILE            # add --format vasp etc. if ASE cannot guess
 ```
+
+For an ÄLab ABINIT draft, check `geometry.abi` with `--format abinit-in`. Match the type indices to `znucl` and the pseudopotential list in the completed input.
 
 The script needs ASE (and spglib for the space group). It prints one JSON object of facts and makes no decisions: formula, species in file order, cell, volume per atom, the closest pair (with the minimum-image convention) and its ratio to the sum of covalent radii, the widest empty gap along each cell vector, the space group, the number of constrained atoms, and the initial magnetic moments.
 

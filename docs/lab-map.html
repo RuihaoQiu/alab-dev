@@ -473,18 +473,19 @@
     },
     dft: {
       who: "Agent", role: "agent", title: "DFT agent",
-      summary: "Plans, prepares, runs and checks VASP and CP2K calculations: relaxations, electronic structure, convergence tests and reference data for the other agents.",
+      summary: "Plans, prepares, runs and checks VASP and CP2K calculations. Prepares ABINIT inputs and inspects output. A live ABINIT run remains unverified.",
       lives: ["subagent dft-agent", ".agents/agents/dft-agent.md"],
       groups: [
         { h: "Works with", items: [
           ["VASP 6.3.0", "on QiMing; POTCAR library there", "ready", "ok"],
-          ["CP2K 2024.1", "on QiMing; basis sets pinned", "ready", "ok"]] },
+          ["CP2K 2024.1", "on QiMing; basis sets pinned", "ready", "ok"],
+          ["ABINIT", "periodic geometry and output inspection", "adapter", "info"]] },
         { h: "Preloaded skills", items: [
           ["vasp-relaxation", "settings and acceptance for relaxations", "skill", "ok"],
           ["vasp-outcar", "reading a VASP run", "skill", "ok"],
           ["general-property-units", "comparing numbers", "skill", "ok"]] },
         { h: "Gaps", items: [
-          ["CP2K output", "no reading skill yet", "open item", "wait"]] }
+          ["ABINIT and CP2K output", "no reading skill yet", "open item", "wait"]] }
       ],
       cmd: "Runs as the research agent's subagent <code>dft-agent</code>. Submits and cancels its own jobs within the allowance the PI set."
     },
@@ -689,7 +690,7 @@
         { h: "Setting up", items: [
           ["lab-setup", "a new machine or cluster, in three levels", "skill", "ok"]] },
         { h: "Missing", items: [
-          ["CP2K, GPUMD outputs", "how to read these outputs", "open item", "wait"]] }
+          ["ABINIT, CP2K, GPUMD outputs", "how to read these outputs", "open item", "wait"]] }
       ],
       cmd: "Skills are read, not run. They point to commands such as <code>grep -n \"aborting loop\" OUTCAR</code>."
     },
@@ -791,6 +792,7 @@
         { h: "Input drafts", items: [
           ["VASP", "POSCAR and a draft template", "working", "ok"],
           ["CP2K", "coordinates and a draft template", "working", "ok"],
+          ["ABINIT", "geometry.abi and a draft run.abi", "working", "ok"],
           ["LAMMPS", "data file and a draft template", "working", "ok"],
           ["GPUMD", "model.xyz and a draft run.in", "working", "ok"]] },
         { h: "Output checks", items: [
@@ -811,6 +813,7 @@
         { h: "Engines", items: [
           ["VASP 6.3.0", "AMD build; E5 build for v3-64", "on QiMing", "ok"],
           ["CP2K 2024.1", "cp2k.psmp", "on QiMing", "ok"],
+          ["ABINIT", "build and pseudopotentials", "unverified", "wait"],
           ["LAMMPS 2022.6", "lmp_mpi", "on QiMing", "ok"],
           ["GPUMD", "GPU MD with NEP", "not on QiMing", "wait"]] },
         { h: "Machine-learning potentials", items: [

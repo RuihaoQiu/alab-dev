@@ -44,6 +44,22 @@ def test_ssh_is_batch_only_and_keeps_host_key_checking() -> None:
     assert command[-2] == "user@fixture-host"
 
 
+def test_abinit_inventory_uses_engine_settings_without_execution(isolated_settings: Path) -> None:
+    os.environ.update(
+        ALAB_COMPUTE_SSH="fixture",
+        ABINIT_EXECUTABLE="abinit-local",
+        REMOTE_ABINIT_MODULE="abinit/test",
+        REMOTE_ABINIT_EXECUTABLE="abinit-mpi",
+    )
+    with patch.object(engines.shutil, "which", side_effect=lambda name: name):
+        assert engines.inventory()["abinit"]["executable"] == "abinit-local"
+    with patch.object(compute, "remote_read", return_value={}) as remote:
+        compute.compute_inventory()
+    remote.assert_any_call(
+        "fixture", ["bash", "-lc", "module load abinit/test && command -v abinit-mpi"]
+    )
+
+
 @pytest.mark.parametrize("host", ["-oProxyCommand=bad", "host;bad", "user@host bad", "ssh://host"])
 def test_unsafe_ssh_host_is_rejected_before_running(host: str) -> None:
     with patch.object(compute, "read_command") as run:

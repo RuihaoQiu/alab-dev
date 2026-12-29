@@ -31,7 +31,7 @@ MOCK_BUDGET = {"cpu_hours": 2, "gpu_hours": 1}
 CHECKS = [
     "artifact checksum and provenance",
     "ASE/pymatgen and CIF round-trip",
-    "four engine input and output fixtures",
+    "engine input and output fixtures",
     "Parquet round-trip",
     "NEP header",
     "task layout and mock scheduler budget",
